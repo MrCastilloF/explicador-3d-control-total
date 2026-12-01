@@ -1,0 +1,36 @@
+# Dependencias y artefactos
+node_modules/
+package-lock.json
+.npm/
+.pnpm-store/
+
+# Compilados y temporales
+dist/
+build/
+out/
+*.log
+_tmp/
+_verificacion/
+tmp/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+secretos/
+config.local.*
+*.local
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "titulo": "Control total del tráfico",
+    "categoria": "Redes & Cybersecurity",
+    "subtitulo": "Protección en ciberseguridad: el tráfico elige la mejor ruta sin perder el control ni la visibilidad. Montaje ilustrativo para preventa · Referencia 1.",
+    "rotuloVista": "Vista de conjunto",
+    "aviso": "Estudio ilustrativo · sin logos de fabricante ni cifras de producto · Referencia 1",
+    "etiqueta": "Preventa · Referencia 1"
+  },
+  "suelo": {
+    "color": "#f6f1e6",
+    "margen": 0.9
+  },
+  "camara": {
+    "fov": 38,
+    "theta": 0.45,
+    "phi": 0.72
+  },
+  "zonas": [
+    {
+      "id": "wan",
+      "nombre": "WAN",
+      "x0": -8.6,
+      "z0": -2.5,
+      "x1": -3.0,
+      "z1": 2.7,
+      "color": "#37627f",
+      "opacidad": 0.07
+    },
+    {
+      "id": "perimetro",
+      "nombre": "Perímetro",
+      "x0": -2.2,
+      "z0": -2.5,
+      "x1": 1.9,
+      "z1": 2.7,
+      "color": "#df6335",
+      "opacidad": 0.07
+    },
+    {
+      "id": "lan",
+      "nombre": "LAN",
+      "x0": 2.1,
+      "z0": -2.5,
+      "x1": 7.4,
+      "z1": 2.8,
+      "color": "#0f5c4f",
+      "opacidad": 0.07
+    },
+    {
+      "id": "gestion",
+      "nombre": "Gestión",
+      "x0": -2.2,
+      "z0": -5.0,
+      "x1": 1.6,
+      "z1": -2.9,
+      "color": "#6b5b8e",
+      "opacidad": 0.07
+    }
+  ],
+  "dispositivos": [
+    {
+      "id": "internet",
+      "tipo": "internet",
+      "nombre": "Internet",
+      "etiqueta": "Internet",
+      "x": -7.2,
+      "z": 0.1,
+      "rol": "Origen y destino del tráfico público. Aquí empieza el flujo que hay que proteger.",
+      "color": "#37627f",
+      "ficha": {
+        "Rol": "Red pública",
+        "Control": "Fuera del perímetro",
+        "Entrada": "Tráfico no confiable"
+      }
+    },
+    {
+      "id": "wan1",
+      "tipo": "router",
+      "nombre": "Enlace principal",
+      "etiqueta": "Enlace principal",
+      "x": -4.7,
+      "z": -1.5,
+      "rol": "Camino preferente mientras su calidad se mantiene.",
+      "color": "#41504a",
+      "ficha": {
+        "Rol": "Salida principal",
+        "Criterio": "Calidad del enlace",
+        "Estado": "Activo"
+      }
+    },
+    {
+      "id": "wan2",
+      "tipo": "router",
+      "nombre": "Enlace de respaldo",
+      "etiqueta": "Enlace de respaldo",
+      "x": -4.7,
+      "z": 1.7,
+      "rol": "Camino alterno que sostiene la sesión si el principal pierde calidad.",
+      "color": "#5a6b78",
+      "ficha": {
+        "Rol": "Salida alterna",
+        "Criterio": "Continuidad",
+        "Estado": "En espera"
+      }
+    },
+    {
+      "id": "fw",
+      "tipo": "firewall",
+      "nombre": "Núcleo de seguridad",
+      "etiqueta": "Núcleo de seguridad",
+      "marca": "SEGURIDAD",
+      "x": 0,
+      "z": 0,
+      "despiece": true,
+      "escala": 1.1,
+      "rol": "Inspecciona, decide la ruta y registra cada sesión. Es el equipo que se abre en la etapa 02.",
+      "color": "#0f5c4f",
+      "ficha": {
+        "Función": "Control y decisión",
+        "Reenvío": "Acelerado",
+        "Política": "Por sesión",
+        "Energía": "Redundante"
+      }
+    },
+    {
+      "id": "core",
+      "tipo": "switch",
+      "nombre": "Distribución",
+      "etiqueta": "Distribución LAN",
+      "x": 3.4,
+      "z": 0.1,
+      "rol": "Reparte el tráfico ya inspeccionado entre servidores y puestos.",
+      "color": "#3c4a45",
+      "ficha": {
+        "Capa": "Distribución",
+        "Función": "Segmentar por VLAN",
+        "Alcance": "LAN"
+      }
+    },
+    {
+      "id": "servidores",
+      "tipo": "servidor",
+      "nombre": "Servidores",
+      "etiqueta": "Servidores",
+      "x": 6.4,
+      "z": -1.6,
+      "rol": "Aplicaciones internas que solo deben recibir tráfico inspeccionado.",
+      "color": "#3a4742",
+      "ficha": {
+        "Rol": "Aplicaciones",
+        "Zona": "LAN",
+        "Exposición": "Solo tráfico inspeccionado"
+      }
+    },
+    {
+      "id": "usuarios",
+      "tipo": "usuario",
+      "nombre": "Puestos internos",
+      "etiqueta": "Usuarios",
+      "x": 6.4,
+      "z": 0.4,
+      "rot": -0.35,
+      "rol": "Usuarios de la LAN cuyo acceso se decide por política y por sesión.",
+      "color": "#4a5a52",
+      "ficha": {
+        "Rol": "Usuario interno",
+        "Zona": "LAN",
+        "Acceso": "Política por sesión"
+      }
+    },
+    {
+      "id": "analizador",
+      "tipo": "analizador",
+      "nombre": "Analizador",
+      "etiqueta": "Analizador",
+      "x": -0.8,
+      "z": -3.7,
+      "rol": "Conserva y correlaciona los registros de todas las zonas.",
+      "color": "#4a4157",
+      "ficha": {
+        "Rol": "Registro y correlación",
+        "Alcance": "Todas las zonas",
+        "Función": "Evidencia"
+      }
+    }
+  ],
+  "enlaces": [
+    {
+      "id": "wan-ppal",
+      "de": "internet",
+      "a": "wan1",
+      "color": "#37627f",
+      "grosor": 0.024,
+      "particulas": 5
+    },
+    {
+      "id": "wan-bkp",
+      "de": "internet",
+      "a": "wan2",
+      "color": "#6b7f8f",
+      "grosor": 0.018,
+      "particulas": 3
+    },
+    {
+      "id": "fw-ppal",
+      "de": "wan1",
+      "a": "fw",
+      "color": "#df6335",
+      "grosor": 0.026,
+      "particulas": 5
+    },
+    {
+      "id": "fw-bkp",
+      "de": "wan2",
+      "a": "fw",
+      "color": "#d99a3d",
+      "grosor": 0.02,
+      "particulas": 3
+    },
+    {
+      "id": "lan-core",
+      "de": "fw",
+      "a": "core",
+      "color": "#0f5c4f",
+      "grosor": 0.024,
+      "particulas": 5
+    },
+    {
+      "id": "core-srv",
+      "de": "core",
+      "a": "servidores",
+      "color": "#2f7f6d",
+      "grosor": 0.018
+    },
+    {
+      "id": "core-usr",
+      "de": "core",
+      "a": "usuarios",
+      "color": "#2f7f6d",
+      "grosor": 0.018
+    },
+    {
+      "id": "logs",
+      "de": "fw",
+      "a": "analizador",
+      "color": "#6b5b8e",
+      "grosor": 0.016,
+      "particulas": 3
+    }
+  ],
+  "etiquetas": [
+    {
+      "id": "reenvio",
+      "texto": "Reenvío acelerado",
+      "dispositivo": "fw",
+      "ancla": "np7",
+      "punto": [
+        0,
+        0.34,
+        0.08
+      ],
+      "etapas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "control",
+      "texto": "Control y política",
+      "dispositivo": "fw",
+      "ancla": "cpu",
+      "punto": [
+        0,
+        0.28,
+        0.1
+      ],
+      "etapas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "fuente",
+      "texto": "Fuente redundante",
+      "dispositivo": "fw",
+      "ancla": "psu",
+      "punto": [
+        0,
+        0.3,
+        0
+      ],
+      "etapas": [
+        1
+      ]
+    }
+  ],
+  "etapas": [
+    {
+      "id": "entrada",
+      "icono": "entrada",
+      "titulo": "El tráfico entra",
+      "caption": "Dos caminos, un solo punto de control: el flujo se identifica antes de decidir.",
+      "enfoque": [
+        "internet",
+        "wan1",
+        "wan2",
+        "fw",
+        "core",
+        "servidores",
+        "usuarios",
+        "analizador"
+      ],
+      "flujos": [
+        "wan-ppal",
+        "wan-bkp",
+        "fw-ppal"
+      ],
+      "despiece": 0,
+      "xray": false,
+      "duracion": 9,
+      "inspector": {
+        "titulo": "Una conexión, dos salidas",
+        "texto": "El tráfico llega desde Internet por dos enlaces contratados. El equipo reconoce cada flujo y lo asocia a una sesión antes de elegir por dónde sale.",
+        "puntos": [
+          "Cada enlace se evalúa por calidad, no solo por existencia.",
+          "La sesión se crea una vez y se recuerda mientras dure la conversación.",
+          "Sin enlace disponible no hay salida: la continuidad se diseña, no se improvisa."
+        ]
+      },
+      "metricas": {
+        "principal": {
+          "valor": "Sesión",
+          "unidad": "por flujo",
+          "etiqueta": "Cada conexión se identifica antes de decidir"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Identificación",
+            "valor": "5-tupla"
+          },
+          {
+            "etiqueta": "Salidas",
+            "valor": "Principal y respaldo"
+          },
+          {
+            "etiqueta": "Estado",
+            "valor": "Bajo control"
+          }
+        ]
+      },
+      "rotuloVista": "Vista de conjunto"
+    },
+    {
+      "id": "dentro",
+      "icono": "despiece",
+      "titulo": "Dentro del equipo",
+      "caption": "La tapa se separa: puertos, reenvío, control y fuente explican por qué el flujo no se frena.",
+      "enfoque": [
+        "fw"
+      ],
+      "flujos": [
+        "fw-ppal"
+      ],
+      "despiece": 1,
+      "xray": false,
+      "bus": false,
+      "duracion": 10,
+      "camara": {
+        "theta": 0.3,
+        "phi": 0.9
+      },
+      "inspector": {
+        "titulo": "La anatomía del control",
+        "texto": "La carcasa se abre para ver las piezas: los puertos concentran los enlaces, el reenvío mueve el tráfico y el procesador de control decide. La inspección no compite con el reenvío.",
+        "puntos": [
+          "Los puertos separan el tráfico de WAN y de LAN.",
+          "El reenvío acelerado sostiene el flujo que ya tiene sesión.",
+          "La fuente redundante evita un punto único de falla."
+        ]
+      },
+      "metricas": {
+        "principal": {
+          "valor": "Reenvío",
+          "unidad": "acelerado",
+          "etiqueta": "El flujo no compite con la inspección"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Control",
+            "valor": "Separado del reenvío"
+          },
+          {
+            "etiqueta": "Energía",
+            "valor": "Redundante"
+          },
+          {
+            "etiqueta": "Puertos",
+            "valor": "WAN y LAN"
+          }
+        ]
+      },
+      "rotuloVista": "Despiece del equipo"
+    },
+    {
+      "id": "ruta",
+      "icono": "politica",
+      "titulo": "La mejor ruta",
+      "caption": "El equipo elige el camino con mejor calidad y mueve la sesión sin cortarla.",
+      "enfoque": [
+        "internet",
+        "wan1",
+        "wan2",
+        "fw"
+      ],
+      "flujos": [
+        "wan-ppal",
+        "fw-ppal",
+        "wan-bkp",
+        "fw-bkp"
+      ],
+      "despiece": 0,
+      "xray": false,
+      "duracion": 10,
+      "camara": {
+        "theta": 0.52,
+        "phi": 0.82
+      },
+      "inspector": {
+        "titulo": "La decisión es por sesión",
+        "texto": "El equipo compara el estado de los enlaces y escoge el camino con mejor calidad para cada sesión. Si el principal pierde condiciones, el flujo continúa por el respaldo y la conversación no se reinicia.",
+        "puntos": [
+          "La ruta se decide por sesión, no por paquete suelto.",
+          "El cambio de enlace conserva la conversación del usuario.",
+          "Cuando el principal se recupera, la ruta puede volver."
+        ]
+      },
+      "metricas": {
+        "principal": {
+          "valor": "Ruta",
+          "unidad": "óptima",
+          "etiqueta": "El tráfico elige el mejor camino disponible"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Criterio",
+            "valor": "Calidad del enlace"
+          },
+          {
+            "etiqueta": "Continuidad",
+            "valor": "Sesión sin corte"
+          },
+          {
+            "etiqueta": "Retorno",
+            "valor": "Automático"
+          }
+        ]
+      },
+      "rotuloVista": "Decisión de ruta"
+    },
+    {
+      "id": "control",
+      "icono": "inspeccion",
+      "titulo": "El control viaja",
+      "caption": "Cambie de ruta o no, el flujo sigue pasando por la misma inspección y la misma política.",
+      "enfoque": [
+        "fw",
+        "core",
+        "servidores"
+      ],
+      "flujos": [
+        "fw-ppal",
+        "lan-core"
+      ],
+      "despiece": 0,
+      "xray": false,
+      "duracion": 10,
+      "camara": {
+        "theta": 0.5,
+        "phi": 0.8
+      },
+      "inspector": {
+        "titulo": "Nada sale sin revisión",
+        "texto": "La ruta puede cambiar, pero la sesión conserva sus controles: inspección de tráfico, filtrado y política. Lo que no pasa la revisión se bloquea y queda registrado.",
+        "puntos": [
+          "La inspección acompaña la sesión, no el enlace.",
+          "El bloqueo también genera evidencia.",
+          "El cifrado no esconde el destino de la conexión."
+        ]
+      },
+      "metricas": {
+        "principal": {
+          "valor": "Control",
+          "unidad": "total",
+          "etiqueta": "La inspección acompaña la sesión en cualquier ruta"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Inspección",
+            "valor": "En la misma pasada"
+          },
+          {
+            "etiqueta": "Bloqueo",
+            "valor": "Con registro"
+          },
+          {
+            "etiqueta": "Política",
+            "valor": "Por sesión"
+          }
+        ]
+      },
+      "rotuloVista": "Inspección y política"
+    },
+    {
+      "id": "evidencia",
+      "icono": "registro",
+      "titulo": "Todo queda visible",
+      "caption": "Cada decisión deja registro: qué se permitió, qué se bloqueó y por dónde salió.",
+      "enfoque": [
+        "fw",
+        "core",
+        "servidores",
+        "analizador"
+      ],
+      "flujos": [
+        "lan-core",
+        "core-srv",
+        "core-usr",
+        "logs"
+      ],
+      "despiece": 0,
+      "xray": false,
+      "bus": false,
+      "duracion": 9,
+      "camara": {
+        "theta": 0.55,
+        "phi": 0.62
+      },
+      "inspector": {
+        "titulo": "La evidencia también viaja",
+        "texto": "El tráfico limpio llega a su destino y el registro de la sesión sale hacia el analizador. Sin ese registro no hay auditoría, ni correlación, ni respuesta ante el cliente.",
+        "puntos": [
+          "El registro se asocia a la sesión y a la ruta elegida.",
+          "El analizador correlaciona y conserva la evidencia.",
+          "La auditoría se puede reproducir y explicar."
+        ]
+      },
+      "metricas": {
+        "principal": {
+          "valor": "Visible",
+          "unidad": "extremo a extremo",
+          "etiqueta": "Cada decisión queda registrada y correlacionada"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Registro",
+            "valor": "Por sesión"
+          },
+          {
+            "etiqueta": "Analizador",
+            "valor": "Correlación"
+          },
+          {
+            "etiqueta": "Auditoría",
+            "valor": "Reproducible"
+          }
+        ]
+      },
+      "rotuloVista": "Visibilidad y registro"
+    }
+  ],
+  "escalaEquipos": 1.1
+}
